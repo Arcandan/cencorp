@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CEENCORP | Centro de Estudios para el Desarrollo Corporativo Sostenible</title>
+  <meta name="description" content="Institución de Educación para el Trabajo y el Desarrollo Humano. Formación certificada en Seguridad Vial, SST, SARLAFT y más para el sector transporte.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue-primary: #5B86B7;
+      --blue-light: #99C1E6;
+      --blue-dark: #243152;
+      --blue-darker: #1a2438;
+      --white: #ffffff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-600: #475569;
+      --gray-800: #1e293b;
+      --accent: #f59e0b;
+      --shadow: 0 10px 40px -10px rgba(36, 49, 82, 0.15);
+      --radius: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--gray-800);
+      line-height: 1.6;
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-weight: 700;
+      color: var(--blue-dark);
+      line-height: 1.25;
+    }
+
+    a { text-decoration: none; color: inherit; transition: var(--transition); }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ========== HEADER ========== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+      transition: var(--transition);
+    }
+
+    .header.scrolled { box-shadow: 0 4px 20px rgba(36,49,82,0.08); }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .logo img {
+      height: 64px;
+      width: auto;
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--blue-dark);
+    }
+
+    .nav a:hover { color: var(--blue-primary); }
+
+    .header-ctas {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--blue-dark);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--blue-dark);
+      border: 1.5px solid var(--blue-dark);
+    }
+
+    .btn-outline:hover {
+      background: var(--blue-dark);
+      color: var(--white);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--blue-darker);
+    }
+
+    .btn-accent:hover {
+      background: #e08e00;
+      transform: translateY(-1px);
+    }
+
+    .btn-lg {
+      padding: 14px 28px;
+      font-size: 1rem;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--blue-dark);
+      cursor: pointer;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      padding: 130px 0 80px;
+      background: linear-gradient(135deg, #f0f7ff 0%, #e8f0f8 50%, #f8fafc 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(91,134,183,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--blue-light);
+      color: var(--blue-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 span {
+      color: var(--blue-primary);
+    }
+
+    .hero-lead {
+      font-size: 1.125rem;
+      color: var(--gray-600);
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+
+    .hero-meta strong {
+      color: var(--blue-dark);
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      border: 1px solid var(--gray-200);
+    }
+
+    .hero-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      color: var(--blue-dark);
+    }
+
+    .hero-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .hero-features li::before {
+      content: '✓';
+      background: var(--blue-primary);
+      color: white;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ========== SECTIONS COMMON ========== */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--blue-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--gray-600);
+      font-size: 1.05rem;
+    }
+
+    /* ========== QUIÉNES SOMOS ========== */
+    .about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-content h2 {
+      font-size: 1.9rem;
+      margin-bottom: 16px;
+    }
+
+    .about-content p {
+      color: var(--gray-600);
+      margin-bottom: 16px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .stat-box {
+      background: var(--gray-50);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--gray-200);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--blue-primary);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .stat-box span {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+    }
+
+    .about-card {
+      background: linear-gradient(145deg, var(--blue-dark), #2d4068);
+      color: white;
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-card h3 {
+      color: white;
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+    }
+
+    .about-card p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .license-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    /* ========== MISIÓN / VISIÓN / VALORES ========== */
+    .mvv {
+      background: var(--gray-50);
+    }
+
+    .mvv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .mvv-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid var(--gray-200);
+      transition: var(--transition);
+    }
+
+    .mvv-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .mvv-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--blue-primary), var(--blue-light));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      color: white;
+    }
+
+    .mvv-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .mvv-card p {
+      font-size: 0.95rem;
+      color: var(--gray-600);
+    }
+
+    .values-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .value-tag {
+      background: var(--gray-100);
+      color: var(--blue-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 100px;
+    }
+
+    /* ========== PROGRAMAS ========== */
+    .programs {
+      background: white;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 100px;
+      border: 1.5px solid var(--gray-200);
+      background: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--blue-dark);
+      color: white;
+      border-color: var(--blue-dark);
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .program-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      padding: 28px;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .program-card:hover {
+      border-color: var(--blue-primary);
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+    }
+
+    .program-card .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--blue-primary);
+      background: rgba(91,134,183,0.12);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .program-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .program-card p {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      flex-grow: 1;
+      margin-bottom: 16px;
+    }
+
+    .program-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--gray-600);
+      margin-bottom: 16px;
+    }
+
+    .program-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ========== CONSULTORÍA ========== */
+    .consulting {
+      background: linear-gradient(180deg, var(--blue-dark) 0%, #1e2d4a 100%);
+      color: white;
+    }
+
+    .consulting .section-header h2,
+    .consulting .section-header .eyebrow {
+      color: white;
+    }
+
+    .consulting .section-header p {
+      color: rgba(255,255,255,0.8);
+    }
+
+    .consulting-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .consult-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 24px;
+      transition: var(--transition);
+    }
+
+    .consult-card:hover {
+      background: rgba(255,255,255,0.14);
+      transform: translateY(-3px);
+    }
+
+    .consult-card h4 {
+      color: white;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .consult-card p {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    /* ========== POR QUÉ ELEGIRNOS ========== */
+    .why {
+      background: var(--gray-50);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .why-item {
+      text-align: center;
+      padding: 24px 16px;
+    }
+
+    .why-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      background: white;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 12px rgba(36,49,82,0.08);
+      border: 1px solid var(--gray-200);
+    }
+
+    .why-item h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .why-item p {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+
+    /* ========== CTA ========== */
+    .cta {
+      background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
+      color: white;
+      text-align: center;
+      padding: 72px 0;
+    }
+
+    .cta h2 {
+      color: white;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      opacity: 0.9;
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ========== CONTACTO ========== */
+    .contact {
+      background: white;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .contact-info h3 {
+      margin-bottom: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-item .icon {
+      width: 40px;
+      height: 40px;
+      background: var(--gray-100);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .contact-item span,
+    .contact-item a {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+    }
+
+    .contact-item a:hover {
+      color: var(--blue-primary);
+    }
+
+    .form-card {
+      background: var(--gray-50);
+      border-radius: 16px;
+      padding: 32px;
+      border: 1px solid var(--gray-200);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--blue-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: var(--transition);
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px rgba(91,134,183,0.15);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: var(--blue-darker);
+      color: rgba(255,255,255,0.75);
+      padding: 56px 0 24px;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .footer h4 {
+      color: white;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .footer p {
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .footer a {
+      display: block;
+      margin-bottom: 8px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .footer a:hover {
+      color: var(--blue-light);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .socials a {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    .socials a:hover {
+      background: var(--blue-primary);
+      color: white;
+    }
+
+    /* ========== WHATSAPP FLOAT ========== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.7rem;
+      box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+      z-index: 999;
+      transition: var(--transition);
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .mobile-toggle { display: block; }
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .mvv-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero { padding-top: 110px; }
+    }
+
+    @media (max-width: 600px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .header-ctas .btn-outline { display: none; }
+      .about-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="CEENCORP - Inicio">
+        <img src="ceencorp-logo.png" alt="CEENCORP - Centro de Estudios para el Desarrollo Corporativo Sostenible" width="148" height="126">
+      </a>
+
+      <nav class="nav">
+        <a href="#nosotros">Quiénes somos</a>
+        <a href="#programas">Programas</a>
+        <a href="#consultoria">Consultoría</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-ctas">
+        <a href="https://ceencorp.edu.co/login/index.php" class="btn btn-outline" target="_blank">Ingresar</a>
+        <a href="#contacto" class="btn btn-primary">Solicitar info</a>
+      </div>
+
+      <button class="mobile-toggle" aria-label="Menú">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          ✓ Licencia Secretaría de Educación · Res. 2485 de 2023
+        </div>
+        <h1>Formación certificada para el <span>sector transporte</span> y el desarrollo corporativo sostenible</h1>
+        <p class="hero-lead">
+          Somos el aliado estratégico de las empresas de transporte y organizaciones vigiladas por Supertransporte. Profesionalizamos a tu equipo con técnicas laborales y cursos especializados.
+        </p>
+        <div class="hero-ctas">
+          <a href="#programas" class="btn btn-primary btn-lg">Ver programas técnicos</a>
+          <a href="https://wa.me/573237634849" class="btn btn-accent btn-lg" target="_blank">WhatsApp asesor</a>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <strong>Modalidad virtual</strong>
+            + sesiones sincrónicas
+          </div>
+          <div>
+            <strong>Descuentos grupos</strong>
+            Empresas y flotas
+          </div>
+          <div>
+            <strong>Certificados oficiales</strong>
+            Verificables online
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Especialistas en:</h3>
+        <ul class="hero-features">
+          <li>Técnica Laboral en Seguridad Vial</li>
+          <li>Técnica en Agentes de Tránsito</li>
+          <li>Auxiliares de SST</li>
+          <li>Mercancías Peligrosas (SISCONMP)</li>
+          <li>SIPLAFT / SARLAFT para transporte</li>
+          <li>Plan Estratégico de Seguridad Vial (PESV)</li>
+          <li>Sistemas Integrados de Gestión</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIÉNES SOMOS -->
+  <section class="about" id="nosotros">
+    <div class="container about-grid">
+      <div class="about-content">
+        <div class="section-header" style="text-align:left;margin:0 0 24px;">
+          <span class="eyebrow">Institución</span>
+          <h2>Quiénes somos</h2>
+        </div>
+        <p>
+          El <strong>Centro de Estudios para el Desarrollo Corporativo Sostenible (CEENCORP)</strong> es una institución de Educación para el Trabajo y el Desarrollo Humano, creada para atender las necesidades reales de formación de las organizaciones.
+        </p>
+        <p>
+          Nos enfocamos en potenciar el talento humano de empresas del sector transporte y de las vigiladas por la Superintendencia de Transporte, ayudándoles a alcanzar sus objetivos misionales, la continuidad y la sostenibilidad en el tiempo.
+        </p>
+        <div class="about-stats">
+          <div class="stat-box">
+            <strong>2023</strong>
+            <span>Licencia oficial</span>
+          </div>
+          <div class="stat-box">
+            <strong>B2B</strong>
+            <span>Enfoque empresarial</span>
+          </div>
+          <div class="stat-box">
+            <strong>2027</strong>
+            <span>Meta de liderazgo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-card">
+        <h3>Licencia de funcionamiento</h3>
+        <p>
+          Contamos con licencia de funcionamiento como Establecimiento de Educación para el Trabajo y el Desarrollo Humano según <strong>Resolución 2485 del 31 de enero de 2023</strong> de la Secretaría de Educación.
+        </p>
+        <div class="license-badge">
+          📜 Resolución Secretaría de Educación · Itagüí
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISIÓN VISIÓN VALORES -->
+  <section class="mvv">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Nuestra esencia</span>
+        <h2>Misión, Visión y Valores</h2>
+        <p>Lo que nos mueve cada día para ser el mejor aliado de tu organización.</p>
+      </div>
+
+      <div class="mvv-grid">
+        <div class="mvv-card">
+          <div class="mvv-icon">🎯</div>
+          <h3>Misión</h3>
+          <p>
+            Estamos comprometidos con la formación de talento humano competente e idóneo para el trabajo, preparándolo para afrontar con tenacidad, competitividad y resiliencia los desafíos sociales y organizacionales del mundo global, bajo una base sólida de principios y valores éticos.
+          </p>
+        </div>
+
+        <div class="mvv-card">
+          <div class="mvv-icon">🚀</div>
+          <h3>Visión</h3>
+          <p>
+            Posicionarnos para el año 2027 como el mejor aliado estratégico del sector empresarial colombiano, ofreciendo soluciones de educación que generen valor agregado a la continuidad y sostenibilidad de los negocios, persiguiendo la mejora continua a través del pilar del potencial humano.
+          </p>
+        </div>
+
+        <div class="mvv-card">
+          <div class="mvv-icon">💎</div>
+          <h3>Valores</h3>
+          <p>Principios que guían cada proceso formativo y de consultoría:</p>
+          <div class="values-list">
+            <span class="value-tag">Respeto</span>
+            <span class="value-tag">Honestidad</span>
+            <span class="value-tag">Calidad</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMAS -->
+  <section class="programs" id="programas">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Oferta académica</span>
+        <h2>Programas y cursos</h2>
+        <p>Formación técnica laboral certificada y cursos especializados diseñados para el cumplimiento normativo y la competitividad de tu empresa.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active">Técnicos laborales</button>
+        <button class="tab-btn">Cursos especializados</button>
+        <button class="tab-btn">Seguridad vial</button>
+      </div>
+
+      <div class="programs-grid">
+        <article class="program-card">
+          <span class="tag">Técnico laboral</span>
+          <h3>Técnica en Seguridad Vial</h3>
+          <p>Formación certificada por la Secretaría de Educación. Prepara personal competente para implementar y gestionar el Plan Estratégico de Seguridad Vial (PESV) en empresas de transporte.</p>
+          <div class="program-meta">
+            <span>📜 Certificado oficial</span>
+            <span>🌐 Virtual</span>
+          </div>
+          <a href="#contacto" class="btn btn-outline" style="width:100%;">Más información</a>
+        </article>
+
+        <article class="program-card">
+          <span class="tag">Técnico laboral</span>
+          <h3>Técnica en Agentes de Tránsito</h3>
+          <p>Desarrolla competencias para el apoyo en la gestión del tránsito, señalización, control y prevención de siniestros viales dentro del marco normativo colombiano.</p>
+          <div class="program-meta">
+            <span>📜 Certificado oficial</span>
+            <span>🌐 Virtual</span>
+          </div>
+          <a href="#contacto" class="btn btn-outline" style="width:100%;">Más información</a>
+        </article>
+
+        <article class="program-card">
+          <span class="tag">Técnico laboral</span>
+          <h3>Auxiliares de SST</h3>
+          <p>Formación orientada a apoyar los Sistemas de Gestión de Seguridad y Salud en el Trabajo, con énfasis en el sector transporte y la integración con seguridad vial.</p>
+          <div class="program-meta">
+            <span>📜 Certificado oficial</span>
+            <span>🌐 Virtual</span>
+          </div>
+          <a href="#contacto" class="btn btn-outline" style="width:100%;">Más información</a>
+        </article>
+
+        <article class="program-card">
+          <span class="tag">Curso especializado</span>
+          <h3>Mercancías Peligrosas</h3>
+          <p>Curso básico y de actualización para conductores. Cumple con las resoluciones 0001223, 2328 y 5747. Registro en SISCONMP.</p>
+          <div class="program-meta">
+            <span>⏱ Modalidad virtual</span>
+            <span>👥 Descuento grupos</span>
+          </div>
+          <a href="#contacto" class="btn btn-outline" style="width:100%;">Más información</a>
+        </article>
+
+        <article class="program-card">
+          <span class="tag">Curso obligatorio</span>
+          <h3>SIPLAFT / SARLAFT</h3>
+          <p>Capacitación anual obligatoria para empleados administrativos de empresas de carga según Resolución 74854 de 2016. 10 horas + retroalimentación sincrónica.</p>
+          <div class="program-meta">
+            <span>⏱ 10 horas</span>
+            <span>🌐 Virtual</span>
+          </div>
+          <a href="#contacto" class="btn btn-outline" style="width:100%;">Más información</a>
+        </article>
+
+        <article class="program-card">
+          <span class="tag">Curso práctico</span>
+          <h3>Plan Estratégico de Seguridad Vial</h3>
+          <p>30 horas. Conocimiento de requisitos legales, estándares básicos y articulación del PESV con el SG-SST. Ideal para comités de seguridad vial.</p>
+          <div class="program-meta">
+            <span>⏱ 30 horas</span>
+            <span>🔄 4 retroalimentaciones</span>
+          </div>
+          <a href="#contacto" class="btn btn-outline" style="width:100%;">Más información</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSULTORÍA -->
+  <section class="consulting" id="consultoria">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow" style="color:var(--blue-light);">Acompañamiento experto</span>
+        <h2>Consultoría y servicios</h2>
+        <p>Más allá de la formación: te ayudamos a estructurar, auditar e integrar tus sistemas de gestión.</p>
+      </div>
+
+      <div class="consulting-grid">
+        <div class="consult-card">
+          <h4>Asesoría en contratación de transporte</h4>
+          <p>Carga, pasajeros y transporte escolar. Criterios técnicos y legales para elegir contratistas seguros.</p>
+        </div>
+        <div class="consult-card">
+          <h4>Auditorías a contratistas</h4>
+          <p>Evaluación de proveedores de servicios de transporte terrestre según requisitos del PESV y normatividad vigente.</p>
+        </div>
+        <div class="consult-card">
+          <h4>Integración de sistemas de gestión</h4>
+          <p>Alineamos Calidad, SST, Ambiental, Seguridad Vial y SARLAFT en un sistema coherente y certificable.</p>
+        </div>
+        <div class="consult-card">
+          <h4>Pruebas teórico-prácticas</h4>
+          <p>Evaluación de conductores de vehículos automotores para procesos de selección y cumplimiento.</p>
+        </div>
+        <div class="consult-card">
+          <h4>Comités de Seguridad Vial y COPASST</h4>
+          <p>Formación y acompañamiento para la correcta conformación y funcionamiento de los comités.</p>
+        </div>
+        <div class="consult-card">
+          <h4>Formación para instituciones educativas</h4>
+          <p>Capacitación a acompañantes / monitoras escolares en seguridad vial, primeros auxilios y emergencias.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ ELEGIRNOS -->
+  <section class="why">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Ventajas</span>
+        <h2>¿Por qué elegirnos?</h2>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon">📜</div>
+          <h4>Licencia oficial</h4>
+          <p>Resolución 2485 de 2023. Certificados verificables.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🚛</div>
+          <h4>Especialistas en transporte</h4>
+          <p>Hablamos el idioma del sector y de Supertransporte.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">⚡</div>
+          <h4>Metodología ágil</h4>
+          <p>Plataforma propia + alianza AULA MD. Resultados rápidos.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🤝</div>
+          <h4>Enfoque B2B</h4>
+          <p>Diseñado para empresas, no para el público general.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2>¿Listo para profesionalizar a tu equipo?</h2>
+      <p>Habla con un asesor y recibe una propuesta a la medida de tu organización. Descuentos especiales para grupos.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/573237634849?text=Hola%2C%20quiero%20información%20sobre%20los%20programas%20de%20CEENCORP" class="btn btn-accent btn-lg" target="_blank">Escribir por WhatsApp</a>
+        <a href="#contacto" class="btn btn-outline btn-lg" style="border-color:white;color:white;">Dejar mis datos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact" id="contacto">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <div class="section-header" style="text-align:left;margin:0 0 28px;">
+          <span class="eyebrow">Contacto</span>
+          <h2>Hablemos</h2>
+          <p style="color:var(--gray-600);">Estamos listos para ser el aliado de formación de tu empresa.</p>
+        </div>
+
+        <div class="contact-item">
+          <div class="icon">📞</div>
+          <div>
+            <strong>Teléfonos</strong>
+            <a href="tel:+573237634849">323 763 48 49</a> · 
+            <a href="tel:+573008057489">300 805 74 89</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="icon">✉️</div>
+          <div>
+            <strong>Correo</strong>
+            <a href="mailto:ceencorp@gmail.com">ceencorp@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="icon">🌐</div>
+          <div>
+            <strong>Plataforma</strong>
+            <a href="https://ceencorp.edu.co/" target="_blank">ceencorp.edu.co</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="icon">🏢</div>
+          <div>
+            <strong>Razón social</strong>
+            <span>CENTRO DE ESTUDIOS PARA EL DESARROLLO CORPORATIVO SOSTENIBLE S.A.S.<br>NIT 901626613-0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Formulario de demostración. Conecta con tu backend o Formspree/WhatsApp.');">
+          <div class="form-group">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label for="empresa">Empresa</label>
+            <input type="text" id="empresa" name="empresa" placeholder="Nombre de la organización">
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono / WhatsApp</label>
+            <input type="tel" id="telefono" name="telefono" required placeholder="300 000 00 00">
+          </div>
+          <div class="form-group">
+            <label for="interes">¿Qué te interesa?</label>
+            <select id="interes" name="interes">
+              <option value="">Selecciona una opción</option>
+              <option>Técnicos laborales</option>
+              <option>Mercancías peligrosas</option>
+              <option>SIPLAFT / SARLAFT</option>
+              <option>Seguridad vial / PESV</option>
+              <option>Consultoría</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje (opcional)</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos brevemente tu necesidad..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Enviar solicitud</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>CEENCORP</h4>
+          <p>Centro de Estudios para el Desarrollo Corporativo Sostenible S.A.S.</p>
+          <p>NIT 901626613-0</p>
+          <p style="margin-top:12px;">Institución de Educación para el Trabajo y el Desarrollo Humano.</p>
+        </div>
+        <div>
+          <h4>Enlaces útiles</h4>
+          <a href="https://ceencorp.edu.co/" target="_blank">Plataforma de formación</a>
+          <a href="https://ceencorp.edu.co/mod/customcert/verify_certificate.php" target="_blank">Verificar certificados</a>
+          <a href="#">Resolución de licencia</a>
+          <a href="#">Política de tratamiento de datos</a>
+        </div>
+        <div>
+          <h4>Programas</h4>
+          <a href="#programas">Técnicos laborales</a>
+          <a href="#programas">Cursos especializados</a>
+          <a href="#consultoria">Consultoría</a>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <a href="tel:+573237634849">323 763 48 49</a>
+          <a href="mailto:ceencorp@gmail.com">ceencorp@gmail.com</a>
+          <a href="https://wa.me/573237634849" target="_blank">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 CEENCORP. Todos los derechos reservados.</div>
+        <div class="socials">
+          <a href="#" title="Facebook">f</a>
+          <a href="#" title="Instagram">ig</a>
+          <a href="#" title="LinkedIn">in</a>
+          <a href="#" title="YouTube">yt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a href="https://wa.me/573237634849?text=Hola%2C%20quiero%20información%20sobre%20CEENCORP" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Simple tab switching (visual only)
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
