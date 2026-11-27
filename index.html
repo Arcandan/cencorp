@@ -97,8 +97,15 @@
        CTAs: ver programas (exploración) y WhatsApp (captación inmediata).
        ====================================================================== -->
   <section class="hero" id="inicio">
+    <!-- DEV: fondo del hero = foto difuminada (blur y velo claro en CSS, sección 04: .hero-bg).
+         Archivo: assets/img/portafolio/slide-01-portada/portada-cumplimiento-iconos.jpg
+         Es decorativa (alt vacío). Carga prioritaria por estar en la primera pantalla. -->
+    <div class="hero-bg" aria-hidden="true">
+      <img src="assets/img/portafolio/slide-01-portada/portada-cumplimiento-iconos.jpg" alt="" width="1600" height="1067" fetchpriority="high">
+    </div>
+    <!-- DEV: el contenido del hero NO lleva .reveal: está en la primera pantalla y debe verse siempre. -->
     <div class="container hero-grid">
-      <div class="reveal">
+      <div>
         <div class="hero-badge">
           <svg class="icon"><use href="#i-award"/></svg>
           Licencia de funcionamiento · Resolución 2485 de 2023
@@ -119,7 +126,7 @@
         </div>
       </div>
 
-      <div class="hero-card reveal">
+      <div class="hero-card">
         <h3>Formación en:</h3>
         <ul class="hero-features">
           <li>Seguridad Vial y Plan Estratégico de Seguridad Vial (PESV)</li>
@@ -161,6 +168,8 @@
       </div>
 
       <div class="about-card reveal">
+        <!-- DEV: foto ilustrativa sobre la tarjeta. Archivo: assets/img/portafolio/slide-02-quienes-somos/aula-estudiantes.jpg -->
+        <div class="about-media"><img src="assets/img/portafolio/slide-02-quienes-somos/aula-estudiantes.jpg" alt="Estudiantes tomando notas en un aula de formación" width="1600" height="1066" loading="lazy"></div>
         <h3>Licencia de funcionamiento</h3>
         <p>
           Establecimiento de educación para el trabajo y el desarrollo humano, autorizado mediante <strong>Resolución 2485 del 31 de enero de 2023</strong>.
@@ -184,6 +193,10 @@
         <span class="eyebrow">Nuestro propósito</span>
         <h2>Formamos personas, fortalecemos organizaciones</h2>
       </div>
+      <!-- DEV: foto de la diapositiva 3 (propósito). Archivo: assets/img/portafolio/slide-03-proposito/reunion-equipo-presentador.jpg -->
+      <figure class="wide-photo reveal">
+        <img src="assets/img/portafolio/slide-03-proposito/reunion-equipo-presentador.jpg" alt="Equipo reunido con un facilitador en una sala de trabajo" width="1600" height="1262" loading="lazy">
+      </figure>
       <div class="mv-grid">
         <article class="mv-card reveal">
           <div class="mv-icon"><svg class="icon"><use href="#i-target"/></svg></div>
@@ -210,6 +223,11 @@
         <span class="eyebrow">Valores institucionales</span>
         <h2>Los principios que guían cada proceso formativo</h2>
       </div>
+      <div class="values-layout">
+        <!-- DEV: foto de la diapositiva 4 (valores). Archivo: assets/img/portafolio/slide-03-proposito/equipo-trabajando-oficina.jpg -->
+        <figure class="side-photo reveal">
+          <img src="assets/img/portafolio/slide-03-proposito/equipo-trabajando-oficina.jpg" alt="Tres personas colaborando en una oficina" width="1600" height="1066" loading="lazy">
+        </figure>
       <div class="values-grid">
         <article class="value-card reveal">
           <h3>Respeto</h3>
@@ -223,6 +241,7 @@
           <h3>Calidad</h3>
           <p>Nos dedicamos día a día a ofrecer procesos formativos de alto valor para las personas y las organizaciones.</p>
         </article>
+      </div>
       </div>
     </div>
   </section>
@@ -239,6 +258,11 @@
         <h2>Aprende a tu ritmo, con control para la empresa</h2>
         <p>Cursos de formación académica especializada en tránsito, transporte y movilidad, y cursos rápidos orientados a necesidades específicas del personal administrativo y operativo de empresas de transporte.</p>
       </div>
+      <div class="model-layout">
+        <!-- DEV: foto de la diapositiva 5 (modelo de formación). Archivo: assets/img/portafolio/slide-05-modelo-formacion/asesora-laptop-licencia.jpg -->
+        <figure class="side-photo reveal">
+          <img src="assets/img/portafolio/slide-05-modelo-formacion/asesora-laptop-licencia.jpg" alt="Asesora de CEENCORP mostrando en su laptop la licencia de funcionamiento" width="1600" height="1067" loading="lazy">
+        </figure>
       <div class="model-grid">
         <article class="model-card reveal">
           <svg class="icon"><use href="#i-device"/></svg>
@@ -255,6 +279,7 @@
           <h3>Certificado automático</h3>
           <p>Al completar el porcentaje requerido, el certificado se activa y se descarga desde la plataforma.</p>
         </article>
+      </div>
       </div>
       <p class="model-note reveal"><strong>Construida sobre Moodle LMS</strong>, el sistema de gestión de aprendizaje más utilizado por las universidades del mundo.</p>
     </div>
@@ -274,10 +299,14 @@
        ====================================================================== -->
   <section class="programs" id="programas">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="eyebrow">Oferta académica</span>
-        <h2>Cursos, diplomados y técnicas laborales</h2>
-        <p>Aliado de formación para las organizaciones. Elige la línea que necesita tu equipo.</p>
+      <!-- DEV: banner de la diapositiva 6 (Cursos). Archivo: assets/img/portafolio/slide-06-cursos/banner-estudio-virtual-laptop.jpg -->
+      <div class="programs-banner reveal">
+        <img src="assets/img/portafolio/slide-06-cursos/banner-estudio-virtual-laptop.jpg" alt="" width="1500" height="886" loading="lazy" aria-hidden="true">
+        <div class="section-header">
+          <span class="eyebrow">Oferta académica</span>
+          <h2>Cursos, diplomados y técnicas laborales</h2>
+          <p>Aliado de formación para las organizaciones. Elige la línea que necesita tu equipo.</p>
+        </div>
       </div>
 
       <!-- Filtros: data-filter = all | diplomado | curso | tecnica -->
@@ -387,7 +416,7 @@
              DEV: el portafolio no indica intensidad horaria para las técnicas; solo metodología. -->
         <article class="program-card" data-cat="tecnica">
           <!-- DEV: imagen ilustrativa del programa. Archivo: assets/img/cursos/tecnicas-laborales/portada.jpg -->
-          <div class="program-media"><img src="assets/img/cursos/tecnicas-laborales/portada.jpg" alt="Agente de tránsito dirigiendo la circulación en una vía urbana" width="1200" height="800" loading="lazy" style="object-position:70% center"></div>
+          <div class="program-media"><img src="assets/img/cursos/tecnicas-laborales/portada.jpg" alt="Agente de tránsito dirigiendo la circulación en una vía urbana" width="1200" height="800" loading="lazy"></div>
           <span class="tag">Técnico laboral</span>
           <h3>Técnico Laboral en Seguridad Vial</h3>
           <p>Preparamos talento humano en prevención vial, capaz de liderar estrategias, gestionar riesgos y transformar la cultura de movilidad hacia el cuidado y la legalidad.</p>
@@ -399,7 +428,7 @@
 
         <article class="program-card" data-cat="tecnica">
           <!-- DEV: imagen ilustrativa del programa. Archivo: assets/img/cursos/tecnicas-laborales/portada.jpg -->
-          <div class="program-media"><img src="assets/img/cursos/tecnicas-laborales/portada.jpg" alt="Agente de tránsito dirigiendo la circulación en una vía urbana" width="1200" height="800" loading="lazy" style="object-position:70% center"></div>
+          <div class="program-media"><img src="assets/img/cursos/tecnicas-laborales/portada.jpg" alt="Agente de tránsito dirigiendo la circulación en una vía urbana" width="1200" height="800" loading="lazy"></div>
           <span class="tag">Técnico laboral</span>
           <h3>Técnico Laboral en Agente de Tránsito</h3>
           <p>Educamos talento humano idóneo para regular la movilidad vehicular, vigilar el cumplimiento de las normas de tránsito y transporte, y liderar estrategias de prevención y educación vial.</p>
@@ -411,7 +440,7 @@
 
         <article class="program-card" data-cat="tecnica">
           <!-- DEV: imagen ilustrativa del programa. Archivo: assets/img/cursos/tecnicas-laborales/portada.jpg -->
-          <div class="program-media"><img src="assets/img/cursos/tecnicas-laborales/portada.jpg" alt="Agente de tránsito dirigiendo la circulación en una vía urbana" width="1200" height="800" loading="lazy" style="object-position:70% center"></div>
+          <div class="program-media"><img src="assets/img/cursos/tecnicas-laborales/portada.jpg" alt="Agente de tránsito dirigiendo la circulación en una vía urbana" width="1200" height="800" loading="lazy"></div>
           <span class="tag">Técnico laboral</span>
           <h3>Técnico Laboral en Auxiliar en Seguridad Ocupacional y Laboral</h3>
           <p>Formamos el talento humano capaz de apoyar la gestión de riesgos, implementar el Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST), promoviendo entornos de trabajo seguros y productivos bajo la normatividad colombiana.</p>
@@ -436,6 +465,11 @@
         <span class="eyebrow">Ventajas</span>
         <h2>Somos un aliado para el desarrollo de tu talento humano</h2>
       </div>
+      <div class="why-layout">
+        <!-- DEV: foto de la diapositiva 10 (por qué elegirnos). Archivo: assets/img/portafolio/slide-10-por-que-elegirnos/companeros-laptops.jpg -->
+        <figure class="side-photo reveal">
+          <img src="assets/img/portafolio/slide-10-por-que-elegirnos/companeros-laptops.jpg" alt="Dos compañeros de trabajo estudiando en sus laptops" width="1600" height="1087" loading="lazy">
+        </figure>
       <div class="why-grid">
         <div class="why-item reveal">
           <div class="why-icon"><svg class="icon"><use href="#i-shield"/></svg></div>
@@ -458,6 +492,7 @@
           <p>Experiencia en tránsito, transporte y movilidad.</p>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -467,6 +502,11 @@
        Contenido: frase de cierre, diapositiva 11.
        ====================================================================== -->
   <section class="cta" id="cta">
+    <!-- DEV: fondo difuminado de la banda. Archivo: assets/img/portafolio/slide-11-cierre/bloques-objetivo-estrategia.jpg
+         (blur y velo azul en CSS, sección 10: .cta-bg) -->
+    <div class="cta-bg" aria-hidden="true">
+      <img src="assets/img/portafolio/slide-11-cierre/bloques-objetivo-estrategia.jpg" alt="" width="1600" height="1066" loading="lazy">
+    </div>
     <div class="container reveal">
       <h2>Conocimiento que se convierte en seguridad, cumplimiento y acción</h2>
       <p>Habla con un asesor y recibe una propuesta para tu organización.</p>
@@ -519,7 +559,7 @@
             </div>
             <div class="form-group">
               <label for="empresa">Empresa</label>
-              <input type="text" id="empresa" name="empresa" autocomplete="organization" placeholder="Nombre de la organización">
+              <input type="text" id="empresa" name="empresa" autocomplete="organization" placeholder="Nombre de tu empresa">
             </div>
           </div>
           <div class="form-row">

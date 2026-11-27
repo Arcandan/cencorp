@@ -17,6 +17,7 @@
    12. FOOTER y botón flotante WhatsApp
    13. Animación de aparición (reveal)
    14. Responsive
+   15. Fotos por sección (wide-photo, side-photo, programs-banner)
    ========================================================================== */
 
 /* ---------- 00. VARIABLES ----------
@@ -128,7 +129,17 @@ section { padding: 80px 0; }
   content: ''; position: absolute; top: -20%; right: -10%; width: 600px; height: 600px;
   background: radial-gradient(circle, rgba(91,134,183,0.12) 0%, transparent 70%); border-radius: 50%;
 }
-.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; position: relative; }
+/* Fondo difuminado del hero.
+   DEV: ajustar el desenfoque con blur(px) y la legibilidad con los valores del velo (.hero-bg::after).
+   La imagen se amplía (scale) para que el blur no deje bordes claros. */
+.hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(6px); transform: scale(1.06); }
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(240,247,255,0.94) 0%, rgba(240,247,255,0.80) 42%, rgba(232,240,248,0.30) 100%);
+}
+.hero::before { z-index: 1; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; position: relative; z-index: 2; }
 .hero-badge {
   display: inline-flex; align-items: center; gap: 8px; background: var(--white);
   border: 1px solid var(--blue-light); color: var(--blue-primary); font-size: 0.8rem; font-weight: 600;
@@ -138,9 +149,10 @@ section { padding: 80px 0; }
 .hero h1 span { color: var(--blue-primary); }
 .hero-lead { font-size: 1.125rem; color: var(--gray-600); margin-bottom: 28px; max-width: 540px; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
-.hero-meta { display: flex; flex-wrap: wrap; gap: 24px; font-size: 0.85rem; color: var(--gray-600); }
+.hero-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; font-size: 0.85rem; color: var(--gray-600); }
 .hero-meta strong { color: var(--blue-dark); display: block; font-size: 0.95rem; }
-.hero-card { background: var(--white); border-radius: 20px; box-shadow: var(--shadow); padding: 28px; border: 1px solid var(--gray-200); }
+/* Tarjeta tipo vidrio: deja ver la foto de fondo. DEV: subir la opacidad del rgba si se necesita más contraste. */
+.hero-card { background: rgba(255,255,255,0.74); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 20px; box-shadow: var(--shadow); padding: 28px; border: 1px solid rgba(255,255,255,0.7); }
 .hero-card h3 { font-size: 1.1rem; margin-bottom: 16px; }
 .hero-features { display: flex; flex-direction: column; gap: 12px; }
 .hero-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.95rem; }
@@ -158,6 +170,9 @@ section { padding: 80px 0; }
 .stat-box strong { display: block; font-size: 1.5rem; color: var(--blue-primary); font-family: 'Montserrat', sans-serif; }
 .stat-box span { font-size: 0.8rem; color: var(--gray-600); }
 .about-card { background: linear-gradient(145deg, var(--blue-dark), #2d4068); color: #fff; border-radius: 20px; padding: 36px; box-shadow: var(--shadow); }
+/* Foto sobre la tarjeta de licencia (ocupa el ancho de la tarjeta, sobre su padding de 36px) */
+.about-media { margin: -36px -36px 24px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 20px 20px 0 0; }
+.about-media img { width: 100%; height: 100%; object-fit: cover; }
 .about-card h3 { color: #fff; margin-bottom: 12px; font-size: 1.25rem; }
 .about-card p { opacity: 0.9; font-size: 0.95rem; margin-bottom: 20px; }
 .license-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.12); padding: 10px 16px; border-radius: 8px; font-size: 0.85rem; }
@@ -202,10 +217,12 @@ section { padding: 80px 0; }
   font-weight: 600; font-size: 0.9rem; color: var(--gray-600); cursor: pointer; transition: var(--transition); font-family: inherit;
 }
 .tab-btn.active, .tab-btn:hover { background: var(--blue-dark); color: #fff; border-color: var(--blue-dark); }
-.programs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+/* DEV: flex centrado para que la última fila incompleta (10 programas = 3+3+3+1) quede centrada, no a la izquierda. */
+.programs-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
 .program-card {
   background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 16px; padding: 28px;
   transition: var(--transition); display: flex; flex-direction: column;
+  flex: 0 1 calc((100% - 48px) / 3);
 }
 .program-card[hidden] { display: none; }             /* el filtro de main.js usa el atributo hidden */
 .program-card:hover { border-color: var(--blue-primary); box-shadow: var(--shadow); transform: translateY(-3px); }
@@ -238,6 +255,11 @@ section { padding: 80px 0; }
 
 /* ---------- 10. BANDA CTA ---------- */
 .cta { background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark)); color: #fff; text-align: center; padding: 72px 0; }
+.cta { position: relative; overflow: hidden; }
+.cta-bg { position: absolute; inset: 0; z-index: 0; }
+.cta-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(5px); transform: scale(1.06); }
+.cta-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(91,134,183,0.90), rgba(36,49,82,0.94)); }
+.cta .container { position: relative; z-index: 1; }
 .cta h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 12px; }
 .cta p { opacity: 0.92; max-width: 560px; margin: 0 auto 28px; }
 .cta-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
@@ -317,8 +339,42 @@ section { padding: 80px 0; }
   .why-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .hero { padding-top: 110px; }
+  .program-card { flex-basis: calc((100% - 24px) / 2); }
 }
 @media (max-width: 600px) {
-  .why-grid, .footer-grid, .about-stats, .form-row { grid-template-columns: 1fr; }
+  .why-grid, .footer-grid, .about-stats, .form-row, .hero-meta { grid-template-columns: 1fr; }
+  .program-card { flex-basis: 100%; }
   .header-ctas .btn-outline { display: none; }
+}
+
+
+/* ==========================================================================
+   15. FOTOS POR SECCIÓN (extraídas del portafolio; cada una pertenece a la diapositiva de su sección)
+   DEV: .wide-photo = banda ancha; .side-photo = foto lateral que acompaña una lista;
+        .programs-banner = encabezado de Programas sobre foto; los *-layout son rejillas 5fr/7fr.
+   ========================================================================== */
+.wide-photo { margin: 0 0 24px; border-radius: 16px; overflow: hidden; aspect-ratio: 21 / 8; box-shadow: var(--shadow); }
+.wide-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+
+.side-photo { border-radius: 16px; overflow: hidden; min-height: 320px; box-shadow: var(--shadow); }
+.side-photo img { width: 100%; height: 100%; object-fit: cover; }
+.values-layout, .model-layout, .why-layout { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: stretch; }
+.values-layout .values-grid, .model-layout .model-grid { grid-template-columns: 1fr; }
+.why-layout .why-grid { grid-template-columns: repeat(2, 1fr); align-content: center; }
+
+.programs-banner { position: relative; border-radius: 20px; overflow: hidden; padding: 56px 24px; margin-bottom: 40px; text-align: center; }
+.programs-banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.programs-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(36,49,82,0.88), rgba(91,134,183,0.70)); }
+.programs-banner .section-header { position: relative; z-index: 1; margin: 0 auto; }
+.programs-banner .section-header h2 { color: #fff; }
+.programs-banner .section-header .eyebrow { color: #fff; opacity: 0.9; }
+.programs-banner .section-header p { color: rgba(255,255,255,0.88); }
+
+@media (max-width: 960px) {
+  .values-layout, .model-layout, .why-layout { grid-template-columns: 1fr; }
+  .side-photo { min-height: 220px; max-height: 300px; }
+  .wide-photo { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 600px) {
+  .why-layout .why-grid { grid-template-columns: 1fr; }
 }
