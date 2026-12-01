@@ -151,6 +151,12 @@ section { padding: 80px 0; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
 .hero-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; font-size: 0.85rem; color: var(--gray-600); }
 .hero-meta strong { color: var(--blue-dark); display: block; font-size: 0.95rem; }
+/* Columna derecha del hero: logo grande + tarjeta.
+   DEV: el tamaño del logo se ajusta con --logo-w (aprox. un cuarto del ancho del contenedor). */
+.hero-side { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.hero-logo { --logo-w: clamp(220px, 24vw, 300px); width: var(--logo-w); height: auto; filter: drop-shadow(0 8px 24px rgba(36,49,82,0.18)); }
+.hero-side .hero-card { width: 100%; }
+
 /* Tarjeta tipo vidrio: deja ver la foto de fondo. DEV: subir la opacidad del rgba si se necesita más contraste. */
 .hero-card { background: rgba(255,255,255,0.74); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 20px; box-shadow: var(--shadow); padding: 28px; border: 1px solid rgba(255,255,255,0.7); }
 .hero-card h3 { font-size: 1.1rem; margin-bottom: 16px; }
